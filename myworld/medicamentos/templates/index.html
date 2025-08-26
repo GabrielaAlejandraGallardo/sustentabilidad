@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Members {% endblock titulo %}
+{% block contenido %}
+<h1>Members</h1>
+
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Nombre Medicamento</th>
+    <th>Cantidad Stock</th>
+    <th>Cantidad Dispensada</th>
+    <th>Cantidad Ingresada</th>
+    
+    <th>Acciones</th>
+</tr>
+{% for x in mymembers %}
+<tr>
+    <td>{{ x.id }}</td>
+    <td>{{ x.nombreMedicamento }}</td>
+    <td>{{ x.cantidadStock }}</td>
+    <td>{{ x.cantDispensada }}</td>
+    <td>{{ x.cantIngresada }}</td>
+  
+    <td>
+        <a href="delete/{{ x.id }}">delete</a>
+        <a href="update/{{ x.id }}">update</a>
+    </td>
+</tr>
+{% endfor %}
+
+
+<p>
+<a href="add/">Add medicamentos</a>
+</p>
+{% endblock contenido %}
